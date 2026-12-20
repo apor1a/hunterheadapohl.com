@@ -1,7 +1,8 @@
 # hunterheadapohl.com
 
-My portfolio site. Plain HTML and CSS: no framework, no JavaScript, no build step,
-no server-side code, no database, no cookies.
+My portfolio site. Plain HTML and CSS: no framework, no build step, no server-side
+code, no database, no cookies. The only JavaScript is Cloudflare's cookie-free Web
+Analytics beacon, which Cloudflare adds itself; the site's own files contain none.
 
 ## Why it's built this way (the security argument)
 
@@ -47,7 +48,7 @@ moving parts at three pages.)
 
 | Header | Plain-English meaning |
 |---|---|
-| `Content-Security-Policy` | The big one. "Only load styles and images from this site; run no scripts at all; this page can't be put in a frame or submit forms anywhere." Even if someone found a way to inject HTML, the browser would refuse to run it. |
+| `Content-Security-Policy` | The big one. "Only load styles and images from this site; run no scripts except Cloudflare's analytics beacon; this page can't be put in a frame or submit forms anywhere." Even if someone injected HTML, the browser would refuse to run any script of theirs. |
 | `Strict-Transport-Security` | "Always use HTTPS for this domain for the next year, even if someone types `http://`." |
 | `X-Content-Type-Options: nosniff` | "Don't guess what a file is; trust the type the server says." |
 | `X-Frame-Options: DENY` | Older version of the frame rule, for older browsers. Stops clickjacking. |
@@ -58,11 +59,9 @@ moving parts at three pages.)
 After the site is live, check it at <https://securityheaders.com> (aim for A+)
 and <https://observatory.mozilla.org>.
 
-**If you add something later, the CSP may block it.** That's working as
-intended: open the browser's developer tools (F12 → Console), read the error, and
-widen the policy for just that one thing. For example, Cloudflare Web Analytics
-needs `script-src https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com`
-added to the `Content-Security-Policy` line.
+**If you add something later, the CSP may block it.** That's working as intended: open the browser's developer tools (F12 → Console), read the error, and
+widen the policy for just that one thing. (That's how the analytics beacon was allowed:
+`script-src https://static.cloudflareinsights.com` and `connect-src 'self' https://cloudflareinsights.com`.)
 
 ## Editing and previewing locally
 
@@ -91,5 +90,5 @@ settings, and `_headers` works the same way it did on Pages.
 - [ ] Contact-free `resume.pdf` in the top folder, then uncomment its button in `resume/index.html`. Before adding it, check its metadata (File → Properties in a PDF reader) for your name/email in the author field.
 - [ ] When the résumé changes, update `resume/index.html` too
 - [ ] ActorAlmanac repo link once it's public
-- [ ] Cloudflare Web Analytics (cookie-free), then widen the CSP as above
+- [x] Cloudflare Web Analytics (cookie-free), CSP widened for it
 - [ ] Contact form (Pages Function + Turnstile) so no email address is published
