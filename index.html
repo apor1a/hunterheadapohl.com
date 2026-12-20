@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hunter Headapohl | Cyber Threat Intelligence</title>
+  <meta name="description" content="Senior cyber threat intelligence analyst who has built two CTI programs from the ground up. Active Directory attack-and-detection lab and OSINT tooling.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- HEADER: the same on every page. If you change it, change it on all three pages. -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">hunter<span>headapohl</span></a>
+      <nav aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/lab/">Lab</a>
+        <a href="/resume/">Résumé</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- INTRO: who you are, in two sentences -->
+    <section class="hero wrap">
+      <p class="eyebrow">Senior Cyber Threat Intelligence Analyst</p>
+      <h1>Hunter Headapohl</h1>
+      <p class="lede">
+        I've built two threat intelligence programs from the ground up, for an energy-sector
+        ISAC and an AmLaw 100 law firm, tracking nation-state and ransomware actors and turning
+        their TTPs into detections. Outside work, I build infrastructure in my own lab, attack it,
+        detect the attack and harden it, then write down what actually changed.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">See the work</a>
+        <a class="btn" href="https://github.com/apor1a">GitHub</a>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECT -->
+    <section id="projects" class="wrap">
+      <h2>Projects</h2>
+
+      <article class="card featured">
+        <div class="card-head">
+          <h3>Active Directory Security Lab</h3>
+          <span class="tag">Featured</span>
+        </div>
+        <p>
+          A fictional law firm's Active Directory domain, built entirely from PowerShell on
+          Server Core, logging to a SIEM on separate hardware, behind a segmented firewall.
+          I attacked it, wrote the detections, hardened the accounts by hand, then attacked
+          it again to see what each fix really changed.
+        </p>
+        <table class="mini">
+          <thead>
+            <tr><th>Technique</th><th>ATT&amp;CK</th><th>Result after hardening</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Kerberoasting</td><td>T1558.003</td><td>AES alone still cracked; random password held. Honeypot SPN fired every run.</td></tr>
+            <tr><td>AS-REP roasting</td><td>T1558.004</td><td>No hash, and no domain controller event at all.</td></tr>
+          </tbody>
+        </table>
+        <ul class="stack" aria-label="Tools used">
+          <li>PowerShell</li><li>Active Directory</li><li>Sigma</li><li>SIEM</li><li>Kerberos</li>
+        </ul>
+        <p class="links">
+          <a href="https://github.com/apor1a/active-directory-homelab-portfolio">Repository</a>
+          <a href="https://github.com/apor1a/active-directory-homelab-portfolio/blob/main/docs/kerberoasting-asrep-exercise.md">Read the attack and detection write-up</a>
+        </p>
+      </article>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-head">
+            <h3>ActorAlmanac</h3>
+            <span class="tag muted">In progress</span>
+          </div>
+          <p>
+            A self-updating threat actor database: collects reporting from RSS feeds,
+            extracts actors, aliases, TTPs and IOCs with a local LLM, maps techniques to
+            MITRE ATT&amp;CK, and exports actor notes.
+          </p>
+          <ul class="stack" aria-label="Tools used">
+            <li>Python</li><li>Ollama</li><li>SQLite</li><li>ATT&amp;CK</li>
+          </ul>
+          <!-- TODO: add the repository link once it is public -->
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>PythonHunt</h3>
+          </div>
+          <p>
+            Quick OSINT checks for IPs and domains during triage. My fork reworks API key
+            handling into a <code>.env</code> file, splits sources into modules, and adds an
+            input-sanitizing preflight check.
+          </p>
+          <ul class="stack" aria-label="Tools used">
+            <li>Python</li><li>VirusTotal</li><li>Shodan</li><li>GreyNoise</li>
+          </ul>
+          <p class="links">
+            <a href="https://github.com/apor1a/PythonHunt">Repository</a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- LAB TEASER: the full write-up lives on /lab/ -->
+    <section class="wrap">
+      <article class="card teaser">
+        <div>
+          <h2>The lab behind it</h2>
+          <p>Segmented, encrypted, backed up and monitored, with nothing exposed to the internet.</p>
+        </div>
+        <a class="btn" href="/lab/">Tour the lab</a>
+      </article>
+    </section>
+
+    <section id="contact" class="wrap">
+      <h2>Contact</h2>
+      <p>The fastest way to reach me is LinkedIn. Code and write-ups are on GitHub.</p>
+      <p class="actions">
+        <a class="btn primary" href="https://www.linkedin.com/in/hunter-headapohl/">LinkedIn</a>
+        <a class="btn" href="https://github.com/apor1a">GitHub</a>
+        <a class="btn" href="/resume/">Résumé</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Plain HTML and CSS, no JavaScript, no cookies, no trackers. <a href="https://github.com/apor1a/hunterheadapohl.com">Source</a></p>
+    </div>
+  </footer>
+</body>
+</html>

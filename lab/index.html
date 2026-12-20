@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Lab | Hunter Headapohl</title>
+  <meta name="description" content="The design principles behind the lab where Hunter Headapohl builds and tests security projects.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- HEADER: the same on every page. If you change it, change it on all three pages. -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">hunter<span>headapohl</span></a>
+      <nav aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/lab/" aria-current="page">Lab</a>
+        <a href="/resume/">Résumé</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Kept deliberately general: design principles only. No product names, versions,
+       zone names, hostnames, addresses or past failures. Don't hand out free recon. -->
+  <main id="main">
+    <section class="hero wrap">
+      <p class="eyebrow">The lab</p>
+      <h1>The lab behind the work</h1>
+      <p class="lede">
+        My projects run on hardware I built and maintain myself, designed the way
+        I'd want a small business network to be.
+      </p>
+    </section>
+
+    <section class="wrap">
+      <h2>How it's designed</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Segmented by default</h3>
+          <p>Separate network zones with default-deny between them. The attack range is cut off from everything else unless I open the path for an exercise.</p>
+        </article>
+        <article class="card">
+          <h3>Monitoring kept apart</h3>
+          <p>Security logging runs on different hardware from the systems it watches, so a compromise doesn't take the evidence with it.</p>
+        </article>
+        <article class="card">
+          <h3>Nothing exposed</h3>
+          <p>No services are open to the internet. Remote administration goes through an authenticated, encrypted path only.</p>
+        </article>
+        <article class="card">
+          <h3>Encrypted, backed up, alerting</h3>
+          <p>Disks are encrypted at rest, guests are backed up on a schedule, and health problems page me instead of waiting to be noticed.</p>
+        </article>
+      </div>
+      <p class="links lab-link"><a href="https://github.com/apor1a/active-directory-homelab-portfolio">See it in use: the Active Directory security lab</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Plain HTML and CSS, no JavaScript, no cookies, no trackers. <a href="https://github.com/apor1a/hunterheadapohl.com">Source</a></p>
+    </div>
+  </footer>
+</body>
+</html>
