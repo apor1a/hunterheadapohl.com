@@ -1,0 +1,15 @@
+// Cloudflare deploy settings. Cloudflare reads this on every push.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hunterheadapohl-com",
+  "compatibility_date": "2026-12-16",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    // Serve the files in this folder as the website...
+    "directory": ".",
+    // ...and show 404.html for any page that doesn't exist.
+    "not_found_handling": "404-page"
+  }
+}

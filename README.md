@@ -40,6 +40,8 @@ moving parts at three pages.)
 | `_headers` | Read by Cloudflare Pages only. Adds security headers to every response. Explained below. |
 | `404.html` | Shown for any URL that doesn't exist. Cloudflare Pages picks it up automatically. |
 | `favicon.svg` | The little icon in the browser tab. |
+| `wrangler.jsonc` | Cloudflare's deploy settings: serve this folder, and use `404.html` for missing pages. |
+| `.assetsignore` | Repo files Cloudflare must **not** publish (this README, the deploy config, git files). Add any new non-website file here. |
 
 ### The security headers in `_headers`
 
@@ -76,14 +78,12 @@ added to the `Content-Security-Policy` line.
    doesn't apply `_headers`; only Cloudflare does.
 3. Commit and push. Cloudflare rebuilds and the change is live in about a minute.
 
-## Deploying (one-time setup)
+## Deploying
 
-1. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git**,
-   pick this repo.
-2. Build settings: framework preset **None**, build command **empty**, output
-   directory **`/`**.
-3. **Custom domains** → add `hunterheadapohl.com` (and `www.hunterheadapohl.com`).
-   With the domain's DNS on Cloudflare, it creates the records itself.
+The site runs as a Cloudflare **Worker with static assets** (Cloudflare's newer
+version of Pages), connected to this repo. Every push to `main` deploys
+automatically; other branches get a preview URL. `wrangler.jsonc` holds the
+settings, and `_headers` works the same way it did on Pages.
 
 ## To do
 
